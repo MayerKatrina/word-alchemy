@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Alchemy — brew compound words</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9.5 1.5h5v2h-5z M10.5 3.5h3V9l4.6 7.7a2.6 2.6 0 0 1-2.3 3.8H8.2a2.6 2.6 0 0 1-2.3-3.8L10.5 9z" fill="#f2c94c"/></svg>
+      <span>WORD ALCHEMY</span>
+    </div>
+    <div class="hud-right">
+      <span id="hud-round">Round 1 / 8</span>
+      <span id="hud-score">Score 0</span>
+      <span id="hud-flasks" aria-label="Flasks left"></span>
+    </div>
+  </header>
+  <div id="timer"><div id="timer-fill"></div><span id="timer-text">30s</span></div>
+  <main>
+    <section id="screen-title" class="screen">
+      <h1>WORD<br>ALCHEMY</h1>
+      <p class="tagline">Brew compound words from word parts — in the cauldron, not the dictionary.</p>
+      <div class="howto">
+        <h2>How to play</h2>
+        <ol>
+          <li><b>Read the clue.</b> It describes one compound word.</li>
+          <li><b>Pick parts.</b> Click tiles (or press keys 1–7) to drop them into the slots, then press <b>BREW</b>.</li>
+          <li><b>Watch out for false friends.</b> Some pairs brew a <i>real</i> word that is <i>not</i> the answer — brewing one costs a flask.</li>
+          <li><b>Beat the clock.</b> 30 seconds a round (45 for three-part brews). A wrong brew or a timeout costs a flask — lose all 3 and the cauldron cools.</li>
+        </ol>
+        <p class="controls">Controls: mouse or keys 1–7 to pick parts &middot; Enter to brew &middot; Backspace to clear</p>
+      </div>
+      <button id="start-button" class="big-button" type="button">START BREWING</button>
+      <p id="best-score" class="best"></p>
+    </section>
+    <section id="screen-play" class="screen" hidden>
+      <div class="clue-box">
+        <div class="clue-label">BREW THE WORD FOR:</div>
+        <div id="clue-text" class="clue-text"></div>
+        <div id="hint-text" class="hint" hidden></div>
+      </div>
+      <div id="slots-row">
+        <div id="slots"></div>
+        <button id="brew-button" class="brew-button" type="button">BREW</button>
+        <button id="clear-button" class="clear-button" type="button">CLEAR</button>
+      </div>
+      <div id="tiles"></div>
+      <p id="feedback" class="feedback" hidden></p>
+    </section>
+    <section id="screen-end" class="screen" hidden>
+      <h2>The cauldron cools&hellip;</h2>
+      <p class="final-score-line">Final score <span id="final-score">0</span></p>
+      <p class="final-rank"><span id="final-rank"></span> &mdash; <span id="final-blurb"></span></p>
+      <h3>Words you brewed</h3>
+      <ul id="brewed-list"></ul>
+      <p id="end-best" class="best"></p>
+      <button id="again-button" class="big-button" type="button">BREW AGAIN</button>
+    </section>
+  </main>
+  <footer>Word Alchemy &mdash; an original word game. No network, no install, no ads.</footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
